@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JBM Public School — Admission Tracker</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+
+    .loader {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #154360, #2980b9);
+      color: #fff; transition: opacity .4s, visibility .4s;
+    }
+    .loader.hidden { opacity: 0; visibility: hidden; }
+    .loader-logo { font-size: 64px; margin-bottom: 10px; }
+    .loader-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .loader-sub { font-size: 13px; opacity: .7; margin-bottom: 28px; }
+    .spinner {
+      width: 32px; height: 32px;
+      border: 3px solid rgba(255,255,255,.25); border-top-color: #fff;
+      border-radius: 50%; animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    iframe {
+      width: 100%; height: 100%; border: none;
+      position: fixed; inset: 0; z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader" id="loader">
+    <div class="loader-logo">🏫</div>
+    <div class="loader-title">JBM Public School</div>
+    <div class="loader-sub">Admission Document Tracker</div>
+    <div class="spinner"></div>
+  </div>
+
+  <iframe
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbyx3gyS0PZJIc-jhLT81ijUcNrh4wf4Z_IaovTTfHcr2DHdz51kBj3paukq4joFqv5y/exec"
+    allow="clipboard-read; clipboard-write; fullscreen"
+    title="JBM Public School Admission Tracker"
+  ></iframe>
+
+  <script>
+    var frame = document.getElementById('appFrame');
+    var loader = document.getElementById('loader');
+
+    frame.addEventListener('load', function () {
+      loader.classList.add('hidden');
+    });
+
+    // Fallback: hide loader after 8 seconds even if iframe load event doesn't fire
+    setTimeout(function () {
+      loader.classList.add('hidden');
+    }, 8000);
+  </script>
+</body>
+</html>
